@@ -1,103 +1,90 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import {
+  Accessibility,
+  FileText,
+  Gauge,
+  Link2,
+  MonitorSmartphone,
+  ShieldCheck,
+} from "lucide-react";
+import { AuditForm } from "@/components/audit-form";
+import { RULES } from "@/lib/audit/rules";
+import { CATEGORIES } from "@/lib/audit/types";
 
-export default function Home() {
+export const metadata: Metadata = { title: "New Audit" };
+
+const FEATURES = [
+  {
+    icon: Gauge,
+    title: "Performance",
+    text: "Lighthouse scores, paint metrics, JavaScript weight and oversized images.",
+  },
+  {
+    icon: Accessibility,
+    title: "Accessibility",
+    text: "axe-core scans for alt text, contrast, labels and keyboard navigation.",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Responsive",
+    text: "Real screenshots at desktop, tablet and mobile with overflow detection.",
+  },
+  {
+    icon: Link2,
+    title: "Navigation & UX",
+    text: "Broken links, dead navigation, missing CTAs and JavaScript errors.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Trust",
+    text: "HTTPS, privacy policy, terms and visible contact information.",
+  },
+  {
+    icon: FileText,
+    title: "Professional PDF",
+    text: "Download a consulting-grade PDF report you can hand to any client.",
+  },
+];
+
+export default function LandingPage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="mx-auto max-w-5xl px-6">
+      <section className="flex flex-col items-center pt-20 pb-14 text-center md:pt-28">
+        <span className="mb-5 rounded-full border border-border bg-card px-3.5 py-1 text-xs font-medium text-muted-foreground">
+          {RULES.length} deterministic checks · {CATEGORIES.length} categories · no AI at runtime
+        </span>
+        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+          Is your website ready to launch?
+        </h1>
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+          Product Polish audits any public website for performance,
+          accessibility, UX and trust — then hands you a scored, prioritized
+          report with screenshots and a professional PDF.
+        </p>
+        <div className="mt-8 flex w-full justify-center">
+          <AuditForm size="lg" />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Audits take about a minute. Enter any public URL — e.g. your staging site.
+        </p>
+      </section>
+
+      <section className="grid grid-cols-1 gap-4 pb-20 sm:grid-cols-2 lg:grid-cols-3">
+        {FEATURES.map((f) => (
+          <div
+            key={f.title}
+            className="rounded-xl border border-border bg-card p-5"
+          >
+            <f.icon className="size-5 text-primary" aria-hidden />
+            <h2 className="mt-3 text-sm font-semibold text-foreground">
+              {f.title}
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              {f.text}
+            </p>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }

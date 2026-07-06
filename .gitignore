@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# generated script artifacts (safe to delete, see CLAUDE.md)
+/scripts/out/
+
 # production
 /build
 
